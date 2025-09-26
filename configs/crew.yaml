@@ -1,0 +1,57 @@
+# CrewAI Configuration
+# Meeting → Jira → Code → Specs Agent Workflow
+
+crew:
+  name: "Meeting to Specs Pipeline"
+  description: "Multi-agent workflow that transforms meeting notes into technical specifications"
+  process: "sequential"
+  verbose: true
+
+# Environment Configuration
+environment:
+  llm_provider: "google"
+  llm_model: "gemini-1.5-flash"
+  
+# Agent Configurations
+agents:
+  planner:
+    role: "Meeting Planner and Project Analyst"
+    goal: "Transform raw meeting notes into structured project plans"
+    backstory: "Experienced project manager specializing in translating meeting discussions into actionable project plans"
+    
+  jira:
+    role: "JIRA Ticket Management Specialist" 
+    goal: "Convert project plans into JIRA tickets with JSON/REST API compatibility"
+    backstory: "Agile project manager and JIRA administrator with expertise in ticket creation and API integration"
+    
+  coder:
+    role: "Senior Software Developer"
+    goal: "Implement starter code solutions based on JIRA tickets"
+    backstory: "Full-stack developer with expertise in Python and multiple frameworks"
+    
+  specs:
+    role: "Technical Documentation Specialist"
+    goal: "Create comprehensive technical specifications from implemented code"
+    backstory: "Technical writer and software architect with extensive documentation experience"
+
+# Task Configurations  
+tasks:
+  meeting_to_plan:
+    description: "Convert meeting notes into structured project plan"
+    agent: "planner"
+    output_file: "outputs/plans/plan.json"
+    
+  plan_to_jira:
+    description: "Convert project plan into JIRA tickets"
+    agent: "jira"
+    output_file: "outputs/tickets/jira_tickets.json"
+    
+  jira_to_code:
+    description: "Implement code based on JIRA tickets"
+    agent: "coder"
+    output_file: "outputs/code/"
+    
+  code_to_specs:
+    description: "Create technical specifications from code"
+    agent: "specs"
+    output_file: "outputs/specs/technical_specifications.md"
